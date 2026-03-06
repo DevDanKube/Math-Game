@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#333;
+}
+
+.creator{
+position:absolute;
+top:15px;
+right:20px;
+color:white;
+font-weight:bold;
+}
+
+.container{
+background:white;
+width:750px;
+max-width:95%;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+display:flex;
+padding:25px;
+gap:30px;
+}
+
+.left{
+width:200px;
+border-right:2px solid #eee;
+padding-right:20px;
+}
+
+.left h3{
+margin-top:0;
+}
+
+.quiz{
+flex:1;
+text-align:center;
+}
+
+.scoreBox{
+font-size:18px;
+margin-bottom:15px;
+font-weight:bold;
+}
+
+#question{
+font-size:32px;
+margin:20px 0;
+font-weight:bold;
+}
+
+input{
+font-size:20px;
+padding:10px;
+width:140px;
+text-align:center;
+border-radius:8px;
+border:2px solid #ddd;
+}
+
+button{
+margin-top:15px;
+padding:10px 18px;
+font-size:16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#667eea;
+color:white;
+transition:0.2s;
+}
+
+button:hover{
+background:#5563d6;
+transform:scale(1.05);
+}
+
+#result{
+margin-top:15px;
+font-weight:bold;
+font-size:18px;
+height:24px;
+}
+
+label{
+display:block;
+margin-bottom:10px;
+}
+
+/* MOBILE VERSION */
+
+@media (max-width:600px){
+
+.container{
+flex-direction:column;
+padding:20px;
+}
+
+.left{
+width:100%;
+border-right:none;
+border-bottom:2px solid #eee;
+padding-bottom:15px;
+}
+
+.quiz{
+padding-top:10px;
+}
+
+#question{
+font-size:28px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="creator">Made by Daniyal Yasotharan</div>
+
+<div class="container">
+
+<div class="left">
+
+<h3>Operations</h3>
+
+<label><input type="checkbox" id="add"> Addition</label>
+<label><input type="checkbox" id="sub"> Subtraction</label>
+<label><input type="checkbox" id="mul"> Multiplication</label>
+<label><input type="checkbox" id="div"> Division</label>
+
+<button onclick="startGame()">Start Game</button>
+
+</div>
+
+<div class="quiz">
+
+<div class="scoreBox">
+Score: <span id="score">0</span>
+</div>
+
+<div id="question">Press Start</div>
+
+<input id="answer" type="number" placeholder="Answer">
+
+<br>
+
+<button onclick="checkAnswer()">Submit</button>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let correctAnswer;
+let score=0;
+
+function startGame(){
+score=0;
+document.getElementById("score").innerText=score;
+generateQuestion();
+}
+
+function generateQuestion(){
+
+let ops=[];
+
+if(document.getElementById("add").checked) ops.push("+");
+if(document.getElementById("sub").checked) ops.push("-");
+if(document.getElementById("mul").checked) ops.push("*");
+if(document.getElementById("div").checked) ops.push("/");
+
+if(ops.length===0){
+alert("Select at least one operation!");
+return;
+}
+
+let num1=Math.floor(Math.random()*12)+1;
+let num2=Math.floor(Math.random()*12)+1;
+
+let op=ops[Math.floor(Math.random()*ops.length)];
+
+if(op==="+"){
+correctAnswer=num1+num2;
+}
+
+if(op==="-"){
+correctAnswer=num1-num2;
+}
+
+if(op==="*"){
+correctAnswer=num1*num2;
+}
+
+if(op==="/"){
+correctAnswer=num1;
+num1=num1*num2;
+}
+
+document.getElementById("question").innerText=num1+" "+op+" "+num2;
+document.getElementById("answer").value="";
+document.getElementById("result").innerText="";
+
+}
+
+function checkAnswer(){
+
+let user=Number(document.getElementById("answer").value);
+
+if(user===correctAnswer){
+
+score++;
+document.getElementById("score").innerText=score;
+
+document.getElementById("result").innerText="Correct!";
+document.getElementById("result").style.color="green";
+
+}else{
+
+document.getElementById("result").innerText="Wrong! Answer: "+correctAnswer;
+document.getElementById("result").style.color="red";
+
+}
+
+setTimeout(generateQuestion,1000);
+
+}
+
+</script>
+
+</body>
+</html>
